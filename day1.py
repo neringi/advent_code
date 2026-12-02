@@ -4,7 +4,7 @@ import math
 HERE = Path(__file__).parent
 INPUT_FILE = HERE / "day1_input.txt"    
 
-# Part 1
+# Part 1 AND Part 2
 
 def read_numbers(path):
     """One whole number per line; blank lines are skipped."""
@@ -25,7 +25,9 @@ def count_occurence(input):
     print(arr)
     print(count)
     check_highest(arr,count)
+    check_lowest(arr,count)
 
+# Part 1
 def check_highest(numbers, count):
     highest_three = []
 
@@ -41,6 +43,23 @@ def check_highest(numbers, count):
     print('Highest three: ', highest_three)
     print('Multiplied: ', res)
 
+### PART 2
+def check_lowest(numbers, count):
+    lowest_three = []
+
+    for i in range(0, 3): 
+        min_value = min(count)
+        min_idx = count.index(min_value)
+        min_number = numbers[min_idx]
+        lowest_three.append(min_number)
+        count.pop(min_idx)
+        numbers.pop(min_idx)
+
+    res = math.prod(lowest_three)  
+    print('Lowest three: ', lowest_three)
+    print('Multiplied: ', res)
+
+
     
 numbers = read_numbers(INPUT_FILE)
 
@@ -48,3 +67,5 @@ print(f"read {len(numbers)} numbers from {INPUT_FILE.name}")
 print(numbers)
 
 count_occurence(numbers)
+
+
